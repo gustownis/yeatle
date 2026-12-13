@@ -497,6 +497,32 @@ test("unauthorized open-verse Vyne - Ball Wit Us is excluded while solo demo bal
   assert.equal(isGuessingEligible(applyCatalogMetadata(vyne)), false);
 });
 
+test("$hmoney Exclusives - Personalities is excluded while solo demo personalitys remains eligible", async t => {
+  const { catalog } = setup(t);
+  const personalitys = {
+    id: "personalitys", title: "personalitys", display: "personalitys", tab: "Unreleased",
+    length: "2:36", type: "Demo", mode: "filter",
+    source: { kind: "pillows", id: "01a490ce5712dcfd056e7d2d2509cc40" }, features: [],
+    aliases: ["Personalities"], keys: ["personalitys", "personalities"]
+  };
+  const shmoney = {
+    id: "shmoneyexclusivespersonalities", title: "$hmoney Exclusives - Personalities",
+    display: "$hmoney Exclusives - Personalities (feat. YEAT & Ant Guapo)",
+    tab: "Released", length: "2:36", type: "Hosted Throwaway", mode: "filter",
+    source: { kind: "apple", id: "1603994551" }, features: ["feat. YEAT & Ant Guapo"],
+    aliases: ["personalities"], keys: ["shmoneyexclusivespersonalities", "personalities"]
+  };
+  assert.equal(isGuessingEligible(applyCatalogMetadata(personalitys)), true);
+  assert.equal(isGuessingEligible(applyCatalogMetadata(shmoney)), false);
+  assert.equal(isGuessingEligible(applyCatalogMetadata({ ...shmoney, id: "otherid", source: { kind: "pillows", id: "other" } })), false);
+  catalog.setSongs([personalitys, shmoney], "test");
+  const list = JSON.parse(catalog.songListJson());
+  assert.deepEqual(list.songs.map(s => s.id), ["personalitys"]);
+  assert.deepEqual(list.retiredSongs.map(s => s.id), ["shmoneyexclusivespersonalities"]);
+  const { matchesSong } = await import(pathToFileURL(path.join(root, "build/assets/snippet-rules.mjs")));
+  assert.equal(matchesSong(list.songs[0], "Personalities"), true);
+});
+
 test("applyCorrections uses indexed buckets while preserving rule application order", () => {
   const metadata = JSON.parse(fs.readFileSync(path.join(root, "data", "catalog-metadata.json"), "utf8"));
 

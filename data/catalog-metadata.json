@@ -338,6 +338,12 @@
       "titleKey": "vyneballwitus",
       "tab": "Released",
       "sources": [{"kind":"pillows","id":"6218144c332c8fc59db4b26c781a061c"}]
+    },
+    {
+      "title": "$hmoney Exclusives - Personalities",
+      "titleKey": "hmoneyexclusivespersonalities",
+      "tab": "Released",
+      "sources": [{"kind":"apple","id":"1603994551"}]
     }
   ],
   "corrections": [
@@ -499,7 +505,8 @@
     {"match": {"id": "52a60"}, "set": {"guessingEligible": false}, "basis": "Maintainer request, 2026-11-26: keep only the released SeptembersRich - 5 2 Üh 60 (feat. Yeat) entry playable (using the OG pre-master pillows 9853ba2453281dfdaad5251d5bedd4da) and exclude the separate unreleased 5 2 A 60 (4L) entry."},
     {"match": {"id": "hello@4l"}, "set": {"guessingEligible": false}, "basis": "Maintainer request, 2026-11-26: keep only the released SeptembersRich - Hello (feat. YEAT) entry playable (using the OG pre-master pillows 3a57c6ed14a1b75f51cf9671375c503e) and exclude the separate unreleased Hello (4L) entry."},
     {"match": {"id": "tesla"}, "set": {"guessingEligible": false}, "basis": "Maintainer request, 2026-11-26: keep only the released SeptembersRich - Tesla (feat. YEAT) entry playable (using the OG pre-master pillows 14a9907eb7f284062e58f50c5ca1ee8a) and exclude the separate unreleased Tesla (4L with us) entry."},
-    {"match": {"id": "anymawork"}, "set": {"guessingEligible": false}, "basis": "Maintainer request, 2026-11-26: exclude the duplicate Anyma - Work (feat. Yeat) entry and retain Anyma & Yeat - Work (with verified pre-master pillows 5f909c4a2080182e4e0277c9dd85aef1)."}
+    {"match": {"id": "anymawork"}, "set": {"guessingEligible": false}, "basis": "Maintainer request, 2026-11-26: exclude the duplicate Anyma - Work (feat. Yeat) entry and retain Anyma & Yeat - Work (with verified pre-master pillows 5f909c4a2080182e4e0277c9dd85aef1)."},
+    {"match": {"id": "shmoneyexclusivespersonalities"}, "set": {"guessingEligible": false}, "basis": "Maintainer request, 2026-12-13: exclude the released $hmoney Exclusives - Personalities (feat. YEAT & Ant Guapo) entry; retain Yeat's unreleased solo demo personalitys for gameplay."}
   ],
   "answerGroups": [
     {"ids": ["yea", "yungbansyeax2", "yungbansyeayea"], "kind": "open-verse", "basis": "Open-verse demo and the released feature or features built on it. They are different recordings, so each stays its own round, but the names answer for each other. Maintainer list, 2026-11-01."},
@@ -514,7 +521,6 @@
     {"ids": ["realhigh", "geekhigh"], "kind": "open-verse", "basis": "Open-verse demo and the released feature or features built on it. They are different recordings, so each stays its own round, but the names answer for each other. Maintainer list, 2026-11-01."},
     {"ids": ["go", "pmsombrego"], "kind": "open-verse", "basis": "Open-verse demo and the released feature or features built on it. They are different recordings, so each stays its own round, but the names answer for each other. Maintainer list, 2026-11-01."},
     {"ids": ["mud", "twistypmud"], "kind": "open-verse", "basis": "Open-verse demo and the released feature or features built on it. They are different recordings, so each stays its own round, but the names answer for each other. Maintainer list, 2026-11-01."},
-    {"ids": ["personalitys", "shmoneyexclusivespersonalities"], "kind": "open-verse", "basis": "Open-verse demo and the released feature or features built on it. They are different recordings, so each stays its own round, but the names answer for each other. Maintainer list, 2026-11-01."},
     {"ids": ["putinon", "sayrocketputiton"], "kind": "open-verse", "basis": "Open-verse demo and the released feature or features built on it. They are different recordings, so each stays its own round, but the names answer for each other. Maintainer list, 2026-11-01."},
     {"ids": ["reallyreal", "unotheactivistcaptome"], "kind": "open-verse", "basis": "Open-verse demo and the released feature or features built on it. They are different recordings, so each stays its own round, but the names answer for each other. Maintainer list, 2026-11-01."},
     {"ids": ["woa@trendi", "ronsocoldwoah"], "kind": "open-verse", "basis": "Open-verse demo and the released feature or features built on it. They are different recordings, so each stays its own round, but the names answer for each other. Maintainer list, 2026-11-01."},
