@@ -143,19 +143,24 @@ body:has(#stage:not([hidden]), #loading:not([hidden])) .yeatle-corner-dock {
 }
 
 .yeatle-corner-dock.is-inline .yeatle-corner-settings {
-  width: 36px;
+  width: 34px;
   height: 34px;
 }
 
+.yeatle-corner-dock.is-inline .yeatle-corner-settings svg {
+  width: 16px;
+  height: 16px;
+}
+
 .yeatle-corner-dock.is-inline .yeatle-corner-wrapped-open {
-  padding: 0 8px;
+  padding: 0 7px;
   gap: 5px;
   font-size: 0.78rem;
 }
 
 .yeatle-corner-dock.is-inline .yeatle-corner-wrapped-hide {
-  min-width: 32px;
-  padding: 0 7px;
+  min-width: 28px;
+  padding: 0 6px;
 }
 
 /* Corner toast */
@@ -700,28 +705,59 @@ body.yeatle-settings-open > :not(.yeatle-settings-overlay):not(.yeatle-settings-
 }
 
 @media (max-width: 560px) {
-  .lb-slot {
+  .topbar {
+    justify-items: stretch;
+    gap: 10px;
+  }
+  .topbar .score {
+    order: -1;
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px 8px;
+  }
+  .topbar .score-item {
+    order: 1;
+    text-align: left;
+    line-height: 1.15;
+  }
+  .topbar .score-item b {
+    font-size: 1.15rem;
+  }
+  .topbar .score-item span {
+    display: block;
+    font-size: 0.7rem;
+  }
+  .topbar .prestige-points {
+    order: 1;
+    font-size: 1rem;
+    gap: 4px;
+  }
+  .topbar .prestige-points img {
+    height: 1.3rem;
+  }
+  .topbar .lb-slot {
+    order: 2;
+    margin-left: auto;
     gap: 6px;
     flex-wrap: wrap;
-    justify-content: center;
+    justify-content: flex-end;
   }
-  .score {
+  .shell .modebar,
+  .daily-shell .modebar {
+    margin-top: 12px;
+  }
+  #setup .top .lb-slot {
+    order: 2;
+    margin-left: auto;
+    gap: 6px;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px 14px;
+    justify-content: flex-end;
   }
   #setup .top .yeatle-corner-dock.is-inline {
     order: 2;
-  }
-  .daily-shell .modebar {
-    flex-wrap: wrap;
-    gap: 6px 10px;
-  }
-  .daily-shell .modebar .yeatle-lb-btn {
-    margin-left: auto;
-  }
-  .daily-shell .modebar .yeatle-corner-dock.is-inline {
-    margin-bottom: 6px;
   }
   .yeatle-settings-auth-form,
   .yeatle-settings-auth-form.rename {

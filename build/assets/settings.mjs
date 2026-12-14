@@ -185,6 +185,7 @@ function initSettingsUI() {
   function headerDockSlot() {
     return (
       document.getElementById("yeatle-lb-slot") ||
+      (mobileQuery?.matches ? document.getElementById("yeatle-daily-lb-slot") : null) ||
       document.querySelector(".daily-shell .modebar") ||
       document.querySelector("#setup .top") ||
       document.querySelector(".topbar .score")
@@ -1015,7 +1016,10 @@ function initSettingsUI() {
     toastNode.remove();
   });
 
-  mobileQuery?.addEventListener?.("change", ensureDockMounted);
+  mobileQuery?.addEventListener?.("change", () => {
+    ensureDockMounted();
+    watchSlot();
+  });
   window.addEventListener("pagereveal", ensureDockMounted, true);
   let dockObserver = null;
   let slotObserver = null;

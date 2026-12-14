@@ -75,8 +75,17 @@
   flex-shrink: 0;
 }
 
+#setup .top .lb-slot {
+  margin-left: auto;
+  gap: 6px;
+}
+
 #setup .top .yeatle-lb-btn {
   margin-left: auto;
+}
+
+.daily-top-slot {
+  display: none;
 }
 
 .daily-shell .modebar {
@@ -396,12 +405,28 @@
     gap: 14px;
   }
   .yeatle-lb-btn {
+    height: 36px;
     min-height: 36px;
-    min-width: 40px;
+    min-width: 36px;
+    gap: 5px;
+    padding: 0 9px;
     justify-content: center;
+  }
+  .yeatle-lb-btn .lb-user {
+    max-width: 100px;
   }
   .yeatle-lb-btn .lb-label-default {
     display: none;
+  }
+  .daily-top-slot {
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    margin-bottom: 10px;
   }
 }
 

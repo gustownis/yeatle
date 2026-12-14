@@ -170,3 +170,24 @@ test("shouldShowKeyboardShortcuts hides shortcuts on phones, tablets, and coarse
     true
   );
 });
+
+test("mobile header mounts Daily and Karaoke utility buttons in dedicated slots above or beside navigation", () => {
+  const dailyHtml = fs.readFileSync(path.join(root, "build/daily.html"), "utf8");
+  const slotPos = dailyHtml.indexOf('id="yeatle-daily-lb-slot"');
+  const logoPos = dailyHtml.indexOf('class="logo"');
+  const modebarPos = dailyHtml.indexOf('class="modebar"');
+  assert.ok(slotPos > 0 && slotPos < logoPos && logoPos < modebarPos, "Daily places its mobile utility slot above the logo and tabs");
+
+  const karaokeHtml = fs.readFileSync(path.join(root, "build/karaoke.html"), "utf8");
+  assert.ok(karaokeHtml.includes('id="yeatle-lb-slot"'), "Karaoke header includes a dedicated leaderboard/settings slot");
+
+  const lbSrc = fs.readFileSync(path.join(root, "build/assets/leaderboard.mjs"), "utf8");
+  const settingsSrc = fs.readFileSync(path.join(root, "build/assets/settings.mjs"), "utf8");
+  assert.ok(lbSrc.includes("yeatle-daily-lb-slot"), "leaderboard.mjs targets the Daily mobile slot on narrow viewports");
+  assert.ok(settingsSrc.includes("yeatle-daily-lb-slot"), "settings.mjs targets the Daily mobile slot on narrow viewports");
+
+  const lbCss = fs.readFileSync(path.join(root, "build/assets/leaderboard.css"), "utf8");
+  const settingsCss = fs.readFileSync(path.join(root, "build/assets/settings.css"), "utf8");
+  assert.match(lbCss, /\.yeatle-lb-btn\s*\{[^}]*border-radius:\s*6px;/, "Leaderboard button keeps the site's 6px radius");
+  assert.match(settingsCss, /\.yeatle-corner-dock\s*\{[^}]*border-radius:\s*6px;/, "Settings dock keeps the site's 6px radius");
+});

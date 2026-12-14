@@ -752,10 +752,13 @@ function initLeaderboardUI() {
     triggerBtn.replaceChildren(...parts);
   }
 
+  const mobileQuery = globalThis.matchMedia?.("(max-width: 560px)") || null;
+
   function ensureTriggerMounted() {
     if (bannedShown) return;
     const slot =
       document.getElementById("yeatle-lb-slot") ||
+      (mobileQuery?.matches ? document.getElementById("yeatle-daily-lb-slot") : null) ||
       document.querySelector(".daily-shell .modebar") ||
       document.querySelector("#setup .top") ||
       document.querySelector(".topbar .score");
@@ -1277,6 +1280,7 @@ function initLeaderboardUI() {
 
   renderTriggerButton();
   ensureTriggerMounted();
+  mobileQuery?.addEventListener?.("change", ensureTriggerMounted);
   window.addEventListener("DOMContentLoaded", ensureTriggerMounted);
   window.addEventListener("pagereveal", ensureTriggerMounted, true);
   const mountRoot = document.getElementById("root");
