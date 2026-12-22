@@ -590,6 +590,7 @@ test("coverForEra resolves exact, loose/diacritic, and bracketed era names with 
 
   const coverForEra = makeLookup({ ...covers, "Blank Era": "" });
   assert.equal(coverForEra("2093"), covers["2093"]);
+  assert.equal(coverForEra("Slime In Da City"), "https://i1.sndcdn.com/artworks-000442852935-a0twto-original.jpg");
   assert.equal(coverForEra("Alivë"), covers["Alivë"]);
   assert.equal(coverForEra("Up 2 Më [V3]"), covers["Up 2 Më [V3]"]);
 
