@@ -1,14 +1,14 @@
 # Yeatle
 
-Yeatle is a Yeat song guessing game with an online version, a desktop app, and a local browser server. Test your knowledge of released and unreleased tracks by guessing from isolated stems, filtered audio, short snippets, the shared Daily challenge, or Karaoke mode.
+Yeatle is a game where you guess Yeat songs, released and unreleased, from their stems or from short snippets. There is also a Daily song that everyone shares and a Karaoke mode. You can play it online, install the desktop app, or run it yourself in a browser.
 
 ![Yeatle desktop app with Stems, Snippets, Karaoke, and Daily modes](docs/desktop-preview-v1.15.webp)
 
-The original game was vibecoded by its creator in the [Yeat Hub Discord community](https://discord.gg/twizz). This repository preserves the game and adds desktop packaging, automated tests, and maintenance updates.
+The original game was vibecoded by its creator in the [Yeat Hub Discord community](https://discord.gg/twizz). This repository keeps the game going and adds the desktop app, automated tests and updates.
 
 ## Play or download
 
-- **Play online:** open [Yeatle](https://playyeatle.duckdns.org/) in any browser. No downloads or setup required.
+- **Play online:** open [Yeatle](https://playyeatle.duckdns.org/) in any browser. There is nothing to install.
 - **Desktop app:** download the build for your computer below. Node.js is bundled inside the app.
 - **Local browser server:** [download the repository ZIP](https://github.com/gustownis/yeatle/archive/refs/heads/main.zip) or clone it, install [Node.js 24 LTS](https://nodejs.org/en/download), and run `node server.js` (no `npm install` needed).
 
@@ -43,21 +43,21 @@ Do not open `build/index.html` directly from disk; the local server provides the
 
 ## Game modes
 
-Pick which eras and song pools you want (**All songs**, **Released**, **Unreleased**, or **Stems only**), then choose a mode. Yeat vocal features are included, while producer-only credits and non-vocal tracks are filtered out.
+Pick the eras and songs you want (**All songs**, **Released**, **Unreleased**, or **Stems only**), then choose a mode. Songs that feature Yeat's vocals are included. Songs Yeat only produced, and tracks without vocals, are left out.
 
 - **Stems (`/` or `/?mode=stems`):** reveals **drums → bass → other instruments → song info → vocals**. Uses local HQ stems when installed, or separates audio in your browser with the built-in ONNX Spleeter model. **Light** mode uses filtered audio instead of AI separation.
-- **Snippets (`/?mode=snippet`):** reveals short audio clips across four difficulty levels, with three free skips per ten songs when audio is missing or unhelpful.
-- **Daily (`/daily`):** one shared song each day, synchronized across clients and resetting at 12:00 AM EST/EDT (6:00 AM CET/CEST).
-- **Karaoke (`/karaoke`):** sing along with up to four microphones using notes built from vocal stems and synced lyrics from [lrclib.net](https://lrclib.net) or [lyrics.ovh](https://lyrics.ovh). Includes **White people mode** to skip sensitive lyrics automatically without scoring penalties.
+- **Snippets (`/?mode=snippet`):** reveals short audio clips across four difficulty levels, with three free skips per ten songs for when the audio is missing or no help.
+- **Daily (`/daily`):** one song a day, the same for everyone. It resets at 12:00 AM EST/EDT (6:00 AM CET/CEST).
+- **Karaoke (`/karaoke`):** sing along with up to four microphones using notes built from vocal stems and synced lyrics from [lrclib.net](https://lrclib.net) or [lyrics.ovh](https://lyrics.ovh). **White people mode** skips sensitive lyrics without costing you points.
 
 ## Documentation
 
-- [Setup, updates, and troubleshooting](docs/setup.md) — OS install notes (including unsigned app prompts), AI model downloads, Karaoke mic calibration, and common fixes.
-- [Optional HQ stems](docs/stems.md) — downloading verified stem packs inside the desktop app or manually from MEGA, plus folder structure and metadata.
-- [Configuration and admin panel](docs/configuration.md) — `config.json` options, hosting settings, `admin.json`, player management, and network privacy.
-- [Development and desktop builds](docs/development.md) — running tests, smoke checks, packaging installers, publishing releases, and notes on the incomplete `source/` folder.
-- [Public API](docs/api.md) — read-only `/api/v1` endpoints for leaderboards and Daily status.
-- [Catalog and answer policy](docs/catalog-answer-policy.md) — how song versions, credits, exclusions, linked answers, and pre-masters work.
+- [Setup, updates, and troubleshooting](docs/setup.md): install notes for each OS (including unsigned app prompts), AI model downloads, Karaoke mic calibration, and common fixes.
+- [Optional HQ stems](docs/stems.md): downloading verified stem packs inside the desktop app or manually from MEGA, plus folder structure and metadata.
+- [Configuration and admin panel](docs/configuration.md): `config.json` options, hosting settings, `admin.json`, player management, and network privacy.
+- [Development and desktop builds](docs/development.md): running tests, smoke checks, packaging installers, publishing releases, and notes on the incomplete `source/` folder.
+- [Public API](docs/api.md): read-only `/api/v1` endpoints for leaderboards and Daily status.
+- [Catalog and answer policy](docs/catalog-answer-policy.md): how song versions, credits, exclusions, linked answers, and pre-masters work.
 
 ## Project layout
 
@@ -84,10 +84,10 @@ yeatle/
 
 Report song issues or share feedback in the Yeatle channel on the [Yeat Hub Discord](https://discord.gg/twizz).
 
-Original Yeatle code is released under the [Unlicense](LICENSE). Third-party libraries, models, borrowed code, and media attributions are documented in [licenses/THIRD_PARTY_NOTICES.md](licenses/THIRD_PARTY_NOTICES.md).
+Original Yeatle code is released under the [Unlicense](LICENSE). Third-party libraries, models, borrowed code and media are credited in [licenses/THIRD_PARTY_NOTICES.md](licenses/THIRD_PARTY_NOTICES.md).
 
 - **Original game:** vibecoded by the original creator from the Yeat Hub Discord community.
 - **Audio separation:** [Spleeter by Deezer Research](https://github.com/deezer/spleeter), [Best-Practice ONNX conversion](https://huggingface.co/Best-Practice/spleeter-4stems-onnx), and [ONNX Runtime Web](https://github.com/microsoft/onnxruntime).
 - **App shell:** React, Vite, Electron, and `electron-updater`.
 
-Yeatle is an unofficial fan project with no affiliation or endorsement from Yeat, Apple, Deezer, or other referenced services.
+Yeatle is an unofficial fan project. It isn't affiliated with or endorsed by Yeat, Apple, Deezer or any other service mentioned here.

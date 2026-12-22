@@ -6,7 +6,7 @@
 - **Desktop app:** Windows, macOS, or Linux desktop matching your CPU architecture (x64 or ARM64). Node.js is included inside the app.
 - **Local browser version:** Node.js **24 LTS** or newer, plus a current browser (Chrome or Edge are good baselines for the ONNX/WebAssembly audio worker). Does not require `npm install`.
 - **Network and disk:** internet access is needed to load the tracker sheet, stream songs, fetch covers, and download models. The four ONNX models take roughly 80 MB total; optional HQ stem packs need extra space depending on how many songs you keep.
-- **Hardware:** real-time browser stem separation uses local CPU/GPU resources. On low-memory devices or phones, Yeatle lowers its audio cache budget (128 MiB instead of 384 MiB), skips preloading the next song's AI job, and caps waveform drawing around 30 FPS. Using local HQ stems, Light (filtered) mode, or Snippets avoids AI separation work.
+- **Hardware:** separating stems in the browser uses your own CPU/GPU. On low-memory devices or phones, Yeatle lowers its audio cache budget (128 MiB instead of 384 MiB), skips preloading the next song's AI job, and caps waveform drawing around 30 FPS. Local HQ stems, Light (filtered) mode and Snippets don't need AI separation at all.
 
 ## Installing and running
 
@@ -82,7 +82,7 @@ Or run `node server.js` directly. If `xdg-open` is not installed, open `http://1
 
 </details>
 
-Note on unsigned desktop builds: Windows and macOS release packages are not code-signed, so the OS may display a warning on first run. Verify your file against `SHA256SUMS.txt` on the release page, or run the local browser server with `node server.js` if your device blocks unsigned apps.
+The Windows and macOS builds are not code-signed, so you may see a warning the first time you open the app. Verify your file against `SHA256SUMS.txt` on the release page, or run the local browser server with `node server.js` if your device blocks unsigned apps.
 
 ## Updating the desktop app
 

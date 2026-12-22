@@ -1,6 +1,6 @@
 # Optional HQ stems
 
-You can play Yeatle without downloading extra audio packs: **Real stems** automatically downloads the built-in ONNX model and separates streamed songs locally, and **Light** mode uses audio filters. Installing local HQ stem folders skips AI separation for those songs and gives cleaner isolation in both Stems and Karaoke.
+You don't need extra audio packs to play Yeatle. **Real stems** downloads an ONNX model and separates songs on your computer, and **Light** mode uses audio filters. If you install HQ stems for a song, Yeatle skips the AI separation and the stems sound cleaner in both Stems and Karaoke.
 
 ## Download inside the desktop app
 
@@ -42,4 +42,4 @@ Year: 2022
 Producer(s): Example producer
 ```
 
-Restart Yeatle or refresh the song list after adding folders by hand. Song stems are not stored in Git or bundled in desktop installers, and separate audio packs remain subject to their original rights and host terms.
+Restart Yeatle or refresh the song list after adding folders by hand. Stems are not stored in Git or included in the desktop installers. The audio packs are still covered by their original rights and the terms of the site hosting them.
